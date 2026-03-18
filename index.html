@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria Ortiz — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #FAF8F5;
+  --bg2:       #F0EDE7;
+  --ink:       #1C1A18;
+  --ink2:      #3D3A36;
+  --ink3:      #7A756E;
+  --sage:      #B8D4C8;
+  --sage-dark: #1E4236;
+  --blush:     #F2C4C4;
+  --blush-dark:#5E1F1F;
+  --butter:    #F5E4A0;
+  --butter-dark:#3E2E00;
+  --lavender:  #CEC4EC;
+  --lavender-dark:#2A1B5E;
+  --sky:       #B8D8F0;
+  --sky-dark:  #0A2D4A;
+  --peach:     #F5C9A8;
+  --peach-dark:#5C2800;
+  --border: rgba(28,26,24,0.1);
+  --font-d: 'Playfair Display', serif;
+  --font-b: 'Outfit', sans-serif;
+  --r: 16px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:16px; line-height:1.6; overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px; height:68px;
+  background:rgba(250,248,245,0.93); border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.nav-logo { font-family:var(--font-d); font-weight:900; font-size:20px; color:var(--ink); text-decoration:none; }
+.nav-logo span { color:var(--sage-dark); }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--ink); }
+
+/* HERO */
+.hero { min-height:100vh; padding-top:68px; display:grid; grid-template-columns:55% 45%; }
+
+.hero-left { display:flex; flex-direction:column; justify-content:center; padding:80px 60px 80px 80px; }
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--sage); color:var(--sage-dark);
+  font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+  padding:6px 18px; border-radius:100px; margin-bottom:36px; width:fit-content;
+}
+.hero-title {
+  font-family:var(--font-d); font-size:clamp(46px,5.2vw,78px);
+  font-weight:900; line-height:1.0; letter-spacing:-1.5px; color:var(--ink); margin-bottom:28px;
+}
+.hero-title em { font-style:italic; color:var(--sage-dark); }
+.hero-desc { font-size:17px; font-weight:300; color:var(--ink2); line-height:1.8; max-width:100%; margin-bottom:48px; }
+.ctas { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.btn-f {
+  background:var(--ink); color:#fff; padding:14px 32px;
+  font-family:var(--font-b); font-size:13px; font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; text-decoration:none; border-radius:100px;
+  transition:background .2s, transform .15s;
+}
+.btn-f:hover { background:var(--sage-dark); transform:translateY(-2px); }
+.btn-g {
+  background:transparent; color:var(--ink); padding:14px 28px;
+  font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+  text-decoration:none; border-radius:100px; border:1.5px solid var(--border);
+  transition:border-color .2s;
+}
+.btn-g:hover { border-color:var(--ink); }
+
+/* Hero right mosaic */
+.hero-right { display:grid; grid-template-rows:1fr 1fr; gap:3px; background:var(--bg2); overflow:hidden; }
+.hmtop { background:var(--lavender); padding:44px; display:flex; flex-direction:column; justify-content:flex-end; }
+.hmtop h3 { font-family:var(--font-d); font-size:22px; font-weight:700; color:var(--lavender-dark); margin-bottom:10px; }
+.hmtop p { font-size:13px; font-weight:300; color:var(--lavender-dark); opacity:.8; line-height:1.7; }
+.hmbot { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+.hmc { padding:32px 28px; display:flex; flex-direction:column; justify-content:space-between; }
+.hmc:nth-child(1) { background:var(--butter); }
+.hmc:nth-child(2) { background:var(--sky); }
+.hmc-n { font-family:var(--font-d); font-size:42px; font-weight:900; line-height:1; }
+.hmc:nth-child(1) .hmc-n { color:var(--butter-dark); }
+.hmc:nth-child(2) .hmc-n { color:var(--sky-dark); }
+.hmc-l { font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; }
+.hmc:nth-child(1) .hmc-l { color:var(--butter-dark); }
+.hmc:nth-child(2) .hmc-l { color:var(--sky-dark); }
+
+/* ABOUT */
+.about { padding:100px 80px; display:grid; grid-template-columns:1fr 1.8fr; gap:80px; border-top:1px solid var(--border); }
+.badge { display:inline-block; font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; padding:5px 14px; border-radius:100px; margin-bottom:20px; }
+.about-left h2 { font-family:var(--font-d); font-size:40px; font-weight:900; line-height:1.15; letter-spacing:-.5px; }
+.about-right { display:flex; flex-direction:column; justify-content:center; gap:20px; }
+.about-right p { font-size:16px; font-weight:300; color:var(--ink2); line-height:1.85; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.chip { font-size:12px; font-weight:500; padding:6px 14px; border-radius:100px; border:1.5px solid var(--border); color:var(--ink2); background:var(--bg); }
+.chip.ai { background:var(--sage); border-color:var(--sage); color:var(--sage-dark); font-weight:600; }
+.chip.res { background:var(--lavender); border-color:var(--lavender); color:var(--lavender-dark); font-weight:600; }
+
+/* PROJECTS */
+.projects { padding:0 80px 120px; }
+.proj-hdr {
+  padding:60px 0 56px; display:flex; align-items:flex-end; justify-content:space-between;
+  border-top:1px solid var(--border);
+}
+.proj-hdr h2 { font-family:var(--font-d); font-size:52px; font-weight:900; letter-spacing:-1.5px; line-height:1; }
+.proj-hdr p { font-size:14px; font-weight:300; color:var(--ink3); max-width:260px; text-align:right; }
+
+.pcard {
+  display:grid; grid-template-columns:4fr 1.4fr;
+  margin-bottom:3px; overflow:hidden; border-radius:var(--r);
+  border:1px solid var(--border); transition:transform .35s cubic-bezier(.22,.68,0,1.2), box-shadow .35s;
+  background:var(--bg); cursor:pointer;
+}
+.pcard:hover { transform:translateY(-6px); box-shadow:0 24px 64px rgba(0,0,0,.1); }
+.pcard.flip { grid-template-columns:1.4fr 4fr; }
+.pcard.flip .pimg { order:2; }
+.pcard.flip .pinfo { order:1; }
+
+.pimg { overflow:hidden; min-height:180px; position:relative; }
+.pimg img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .6s ease; }
+.pcard:hover .pimg img { transform:scale(1.04); }
+.pimg.bg-sage   { background:var(--sage); }
+.pimg.bg-blush  { background:var(--blush); }
+.pimg.bg-butter { background:var(--butter); }
+.pimg.bg-sky    { background:var(--sky); }
+
+.pgrid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:60% 40%; height:100%; gap:3px; }
+.pgrid img { width:100%; height:100%; object-fit:cover; display:block; }
+.pgrid img:first-child { grid-column:1/-1; }
+
+.pinfo { padding:52px 44px; display:flex; flex-direction:column; justify-content:space-between; }
+.pnum { font-family:var(--font-d); font-size:64px; font-weight:900; color:rgba(28,26,24,.05); line-height:1; margin-bottom:-10px; }
+.pcat { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px; }
+.ptitle { font-family:var(--font-d); font-size:28px; font-weight:700; letter-spacing:-.3px; line-height:1.15; margin-bottom:16px; color:var(--ink); }
+.pdesc { font-size:14px; font-weight:300; color:var(--ink2); line-height:1.75; margin-bottom:24px; }
+.ptags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:28px; }
+.ptag { font-size:10px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3); border:1px solid var(--border); padding:4px 10px; border-radius:100px; }
+.pmets { display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:24px; }
+.met { display:flex; flex-direction:column; }
+.met-v { font-family:var(--font-d); font-size:22px; font-weight:700; color:var(--ink); line-height:1; }
+.met-l { font-size:10px; font-weight:400; color:var(--ink3); text-transform:uppercase; letter-spacing:.1em; margin-top:3px; }
+.plink {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--border);
+  padding-bottom:2px; width:fit-content; transition:color .2s, border-color .2s;
+}
+.plink:hover { border-color:var(--ink); }
+.plink::after { content:'→'; transition:transform .2s; }
+.plink:hover::after { transform:translateX(3px); }
+
+/* Banner image top of project card */
+.proj-banner { width:100%; overflow:hidden; border-radius:var(--r) var(--r) 0 0; }
+.proj-banner img { width:100%; height:340px; object-fit:cover; object-position:center 20%; display:block; transition:transform .6s ease; }
+.pcard:hover .proj-banner img { transform:scale(1.03); }
+
+/* PROCESS */
+.process {
+  padding:100px 80px; background:var(--ink); border-radius:var(--r);
+  margin:0 40px 80px; position:relative; overflow:hidden;
+}
+.process::before {
+  content:'PROCESS'; position:absolute; right:-20px; top:50%; transform:translateY(-50%) rotate(90deg);
+  font-family:var(--font-d); font-size:160px; font-weight:900;
+  color:rgba(255,255,255,.03); white-space:nowrap; pointer-events:none;
+}
+.proc-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:64px; }
+.proc-top h2 { font-family:var(--font-d); font-size:44px; font-weight:900; color:#fff; letter-spacing:-1px; line-height:1.1; }
+.proc-sub { font-size:14px; font-weight:300; color:rgba(255,255,255,.4); max-width:240px; text-align:right; line-height:1.6; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+.step { background:rgba(255,255,255,.04); padding:32px 28px; border-radius:12px; }
+.sdot { width:10px; height:10px; border-radius:50%; margin-bottom:20px; }
+.step:nth-child(1) .sdot { background:var(--sage); }
+.step:nth-child(2) .sdot { background:var(--blush); }
+.step:nth-child(3) .sdot { background:var(--butter); }
+.step:nth-child(4) .sdot { background:var(--lavender); }
+.snum { font-family:var(--font-d); font-size:40px; font-weight:900; color:rgba(255,255,255,.05); line-height:1; margin-bottom:12px; }
+.sname { font-size:16px; font-weight:600; color:#fff; margin-bottom:10px; }
+.sdesc { font-size:13px; font-weight:300; color:rgba(255,255,255,.4); line-height:1.7; }
+
+/* AWARDS */
+.awards { padding:0 80px 100px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; }
+.acard { padding:44px 36px; border-radius:var(--r); display:flex; flex-direction:column; gap:16px; }
+.acard:nth-child(1) { background:var(--butter); }
+.acard:nth-child(2) { background:var(--peach); }
+.acard:nth-child(3) { background:var(--sky); }
+.aico { font-size:28px; }
+.atitle { font-family:var(--font-d); font-size:20px; font-weight:700; line-height:1.2; }
+.acard:nth-child(1) .atitle { color:var(--butter-dark); }
+.acard:nth-child(2) .atitle { color:var(--peach-dark); }
+.acard:nth-child(3) .atitle { color:var(--sky-dark); }
+.adesc { font-size:13px; font-weight:300; line-height:1.7; }
+.acard:nth-child(1) .adesc { color:var(--butter-dark); opacity:.8; }
+.acard:nth-child(2) .adesc { color:var(--peach-dark); opacity:.8; }
+.acard:nth-child(3) .adesc { color:var(--sky-dark); opacity:.8; }
+
+/* CONTACT */
+.contact { padding:100px 80px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.contact-left h2 { font-family:var(--font-d); font-size:48px; font-weight:900; letter-spacing:-1.5px; line-height:1.05; margin-bottom:20px; }
+.contact-left p { font-size:16px; font-weight:300; color:var(--ink2); line-height:1.8; max-width:380px; }
+.citems { display:flex; flex-direction:column; gap:12px; justify-content:center; }
+.citem {
+  display:flex; align-items:center; gap:18px; padding:18px 22px;
+  border-radius:12px; text-decoration:none; color:var(--ink);
+  border:1.5px solid var(--border); background:var(--bg);
+  transition:transform .2s, border-color .2s, background .2s;
+}
+.citem:hover { transform:translateX(6px); border-color:var(--sage); background:var(--sage); }
+.citem:hover .cval { color:var(--sage-dark); }
+.cico { width:42px; height:42px; border-radius:10px; background:var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff; flex-shrink:0; font-weight:600; }
+.clbl { font-size:10px; font-weight:500; color:var(--ink3); text-transform:uppercase; letter-spacing:.1em; }
+.cval { font-size:14px; font-weight:500; color:var(--ink); }
+
+/* FOOTER */
+footer { padding:28px 80px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.flogo { font-family:var(--font-d); font-size:15px; font-weight:900; }
+.fcopy { font-size:12px; color:var(--ink3); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.eyebrow   { animation:fadeUp .5s ease both; }
+.hero-title{ animation:fadeUp .5s ease .08s both; }
+.hero-desc { animation:fadeUp .5s ease .16s both; }
+.ctas      { animation:fadeUp .5s ease .24s both; }
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 24px;}
+  .nav-links{gap:20px;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:60px 24px;}
+  .hero-right{min-height:340px;}
+  .about{grid-template-columns:1fr;padding:60px 24px;gap:32px;}
+  .projects{padding:0 24px 80px;}
+  .proj-hdr{flex-direction:column;align-items:flex-start;gap:12px;}
+  .proj-hdr p{text-align:left;}
+  .pcard,.pcard.flip{grid-template-columns:1fr;}
+  .pcard.flip .pimg,.pcard.flip .pinfo{order:0;}
+  .pimg,.pgrid{min-height:280px;}
+  .process{margin:0 16px 60px;padding:60px 24px;}
+  .steps{grid-template-columns:1fr 1fr;gap:8px;}
+  .awards{grid-template-columns:1fr;padding:0 24px 60px;}
+  .contact{grid-template-columns:1fr;padding:60px 24px;gap:40px;}
+  footer{padding:24px;flex-direction:column;gap:8px;text-align:center;}
+}
+
+/* === CASE STUDY MODAL === */
+.cs-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: #f9f6f1;
+  transform: translateY(100%);
+  transition: transform .5s cubic-bezier(.22,.68,0,1.05);
+  display: flex; flex-direction: column;
+}
+.cs-overlay.open { transform: translateY(0); }
+.cs-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 58px; flex-shrink: 0;
+  background: rgba(250,248,245,0.97);
+  border-bottom: 1px solid rgba(28,26,24,0.1);
+  backdrop-filter: blur(12px);
+  position: relative; z-index: 10;
+}
+.cs-topbar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: #1C1A18; opacity: .7;
+}
+.cs-topbar-title span { color: #1E4236; opacity: 1; }
+.cs-back-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1a1714; color: #f9f6f1;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: 9px 22px; border-radius: 100px; cursor: pointer;
+  border: none; transition: background .2s, transform .2s;
+}
+.cs-back-btn:hover { background: #1E4236; transform: translateX(-3px); }
+.cs-frame {
+  flex: 1; border: none; width: 100%;
+  display: block; min-height: 0;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#inicio">Gloria<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#inicio" onclick="scrollTo('inicio')">Inicio</a></li>
+    <li><a href="#proyectos" onclick="scrollTo('proyectos')">Proyectos</a></li>
+    <li><a href="#sobre-mi" onclick="scrollTo('sobre-mi')">Sobre mí</a></li>
+    <li><a href="#proceso" onclick="scrollTo('proceso')">Proceso</a></li>
+    <li><a href="#contacto" onclick="scrollTo('contacto')">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="eyebrow">✦ Product Designer · Lima, Perú</div>
+    <h1 class="hero-title">
+      Hola! Soy <em>Glo.</em>
+    </h1>
+    <p class="hero-desc">Desde pequeña, la curiosidad y la creatividad me han impulsado. Desarmaba calculadoras solo para entender cómo funcionaban, y creaba movimiento a través del ballet, incluso sin comprender del todo lo que hacía. Sin saber aún cuál sería mi profesión, ya me fascinaba entender cómo funcionan las cosas y cómo se crean los productos. Esa mezcla de creatividad e inquietud técnica sigue siendo el motor de todo lo que hago hoy. Ahora diseño y creo productos y servicios digitales centrados en las personas a lo largo de Latinoamérica.</p>
+    <h1 class="hero-title" style="margin-top:32px;">
+      Diseño que <em>conecta</em> personas y negocio.
+    </h1>
+    <p class="hero-desc">Combino investigación de usuario, diseño end-to-end y herramientas de IA para construir soluciones digitales con impacto real — en fintech, healthtech y agrotech.</p>
+    <div class="ctas">
+      <a class="btn-f" href="#proyectos">Ver proyectos</a>
+      <a class="btn-g" href="#contacto">Conversemos</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hmtop">
+      <h3>IA-First &amp; Human-Centered</h3>
+      <p>Prototipo con Claude y Lovable.<br>Valido con Maze y Dovetail.</p>
+    </div>
+    <div class="hmbot">
+      <div class="hmc">
+        <div class="hmc-n">4<small style="font-size:.5em">+</small></div>
+        <div class="hmc-l">Años de<br>experiencia</div>
+      </div>
+      <div class="hmc">
+        <div class="hmc-n">1M<small style="font-size:.4em">+</small></div>
+        <div class="hmc-l">Usuarios<br>impactados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="about" id="sobre-mi">
+  <div class="about-left">
+    <span class="badge" style="background:var(--blush);color:var(--blush-dark)">Sobre mí</span>
+    <h2>¡Hey, vamos a cambiar la forma de innovar!</h2>
+  </div>
+  <div class="about-right">
+    <p style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:4px;">¿Qué tal? Soy Glo 🇵🇪</p>
+    <p>En el 2018 inicié mi inquietud por integrar las ciencias sociales en productos digitales y servicios; fue ahí donde descubrí el diseño de experiencia y lo apliqué desde un enfoque como científica social. Desde ese entonces he trabajado como diseñadora de productos en empresas de diversos rubros como salud, agricultura, educación, entre otros.</p>
+    <p>Con la motivación de compartir mis conocimientos en UX y mi trayectoria profesional, he formado a más de <strong>100 mujeres latinoamericanas</strong> en su cambio de profesión como UX Designer.</p>
+
+    <div style="display:flex;flex-direction:column;gap:16px;margin:8px 0 16px;">
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--sage);border-radius:12px;">
+        <div style="font-size:22px;flex-shrink:0;">🧠</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--sage-dark);margin-bottom:4px;">Mindset estratégico</div>
+          <div style="font-size:13px;font-weight:300;color:var(--sage-dark);line-height:1.6;">Cada proyecto que he liderado integra una visión holística y metodológica desde las ciencias sociales. ¡Vamos a crear el siguiente proyecto disruptivo!</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--lavender);border-radius:12px;">
+        <div style="font-size:22px;flex-shrink:0;">🚀</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--lavender-dark);margin-bottom:4px;">A la vanguardia técnica</div>
+          <div style="font-size:13px;font-weight:300;color:var(--lavender-dark);line-height:1.6;">En cada proyecto integro herramientas y técnicas que están a la vanguardia. ¿Listo para experimentar el futuro?</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--butter);border-radius:12px;">
+        <div style="font-size:22px;flex-shrink:0;">🌍</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--butter-dark);margin-bottom:4px;">Formación de comunidad</div>
+          <div style="font-size:13px;font-weight:300;color:var(--butter-dark);line-height:1.6;">Como marca personal, además de entregar trabajo tangible, promuevo compartir conocimientos de diseño de experiencia a cada cliente. Agrandemos la comunidad de líderes tecnológicos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip ai">Claude AI</span>
+      <span class="chip ai">Lovable</span>
+      <span class="chip ai">Make</span>
+      <span class="chip ai">Framer</span>
+      <span class="chip">Figma</span>
+      <span class="chip">FigJam</span>
+      <span class="chip res">Maze</span>
+      <span class="chip res">Dovetail</span>
+      <span class="chip res">SPSS</span>
+      <span class="chip">Google Analytics</span>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- PROYECTOS -->
+<section class="projects" id="proyectos">
+  <div class="proj-hdr">
+    <h2>Proyectos<br>seleccionados.</h2>
+    <p>Casos donde el diseño generó resultados medibles para el negocio y las personas.</p>
+  </div>
+
+  <!-- 01 Capacitadero -->
+  <div class="pcard" onclick="openCS()" style="cursor:pointer">
+
+    <div class="pinfo">
+      <div>
+        <div class="pnum">01</div>
+        <div class="pcat" style="color:var(--sage-dark)">Design Research · UX/UI · Impacto Social</div>
+        <h3 class="ptitle">Product Designer: Capacitadero</h3>
+        <p class="pdesc">Plataforma de capacitación para potenciar habilidades en mujeres con discapacidad. Investigación de usuario, diseño de flujos complejos y prototipado de la experiencia completa — proyecto premiado internacionalmente.</p>
+        <div class="ptags">
+          <span class="ptag">UX Research</span>
+          <span class="ptag">Service Design</span>
+          <span class="ptag">Accesibilidad</span>
+          <span class="ptag">Figma</span>
+        </div>
+      </div>
+      <div>
+        <div class="pmets">
+          <div class="met"><span class="met-v">🏆</span><span class="met-l">Premio España 2023</span></div>
+          <div class="met"><span class="met-v">End-to-end</span><span class="met-l">Discovery → Handoff</span></div>
+        </div>
+        <button class="plink" onclick="openCS(); event.stopPropagation()" style="background:none;border:none;border-bottom:1.5px solid rgba(28,26,24,0.1);padding-bottom:2px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1C1A18;display:inline-flex;align-items:center;gap:6px;">Ver caso de estudio &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 Buscador de clínicas -->
+  <div class="pcard flip">
+    <div class="pimg bg-blush">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/6710d6221666163.691f7354a0fb7.png" alt="Buscador de clínicas" onerror="this.style.opacity='0'"/>
+    </div>
+    <div class="pinfo">
+      <div>
+        <div class="pnum">02</div>
+        <div class="pcat" style="color:var(--blush-dark)">Healthtech · UX/UI · RIMAC</div>
+        <h3 class="ptitle">Buscador de clínicas</h3>
+        <p class="pdesc">Experiencia de búsqueda de centros médicos para el ecosistema RIMAC. Investigación de necesidades del paciente, arquitectura de información y prototipado de flujos que simplifican la búsqueda en momentos de urgencia.</p>
+        <div class="ptags">
+          <span class="ptag">UX Design</span>
+          <span class="ptag">Information Architecture</span>
+          <span class="ptag">Healthtech</span>
+          <span class="ptag">Figma</span>
+        </div>
+      </div>
+      <div>
+        <div class="pmets">
+          <div class="met"><span class="met-v">1M+</span><span class="met-l">Usuarios alcanzados</span></div>
+          <div class="met"><span class="met-v">RIMAC</span><span class="met-l">Producto lanzado</span></div>
+        </div>
+        <a class="plink" href="https://www.behance.net/gallery/221666163/Buscador-de-clinicas" target="_blank">Ver en Behance</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 Librería de diseño -->
+  <div class="pcard">
+    <div class="pimg bg-butter">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/448f98221673307.67d8c69dcf004.png" alt="Librería de diseño" onerror="this.style.opacity='0'"/>
+    </div>
+    <div class="pinfo">
+      <div>
+        <div class="pnum">03</div>
+        <div class="pcat" style="color:var(--butter-dark)">Design Systems · UI · Componentes</div>
+        <h3 class="ptitle">Librería de diseño</h3>
+        <p class="pdesc">Sistema de componentes visuales consistentes con identidad y personalidad de marca. Diseño de tokens, componentes reutilizables y documentación para equipos de producto que garantiza coherencia en cada pantalla.</p>
+        <div class="ptags">
+          <span class="ptag">Design System</span>
+          <span class="ptag">Componentes</span>
+          <span class="ptag">Tokens</span>
+          <span class="ptag">Figma</span>
+          <span class="ptag">Documentación</span>
+        </div>
+      </div>
+      <div>
+        <div class="pmets">
+          <div class="met"><span class="met-v">Scalable</span><span class="met-l">Design system</span></div>
+          <div class="met"><span class="met-v">Multi-equipo</span><span class="met-l">Adopción interna</span></div>
+        </div>
+        <a class="plink" href="https://www.behance.net/gallery/221673307/Libreria-de-diseno" target="_blank">Ver en Behance</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 Design Research AGROS -->
+  <div class="pcard flip">
+    <div class="pimg bg-sky"></div>
+    <div class="pinfo">
+      <div>
+        <div class="pnum">04</div>
+        <div class="pcat" style="color:var(--sky-dark)">Agro Tech · Research · IVR · LatAm</div>
+        <h3 class="ptitle">Design Research AGROS</h3>
+        <p class="pdesc">Investigación y diseño de experiencia para productores agrícolas en Latinoamérica. Validé hipótesis con usuarios reales, diseñé el servicio IVR por voz y prototipé flujos que detectaron pain points antes del desarrollo.</p>
+        <div class="ptags">
+          <span class="ptag">Design Research</span>
+          <span class="ptag">IVR Design</span>
+          <span class="ptag">Usability Testing</span>
+          <span class="ptag">LatAm</span>
+        </div>
+      </div>
+      <div>
+        <div class="pmets">
+          <div class="met"><span class="met-v">25%</span><span class="met-l">Ahorro en desarrollo</span></div>
+          <div class="met"><span class="met-v">LatAm</span><span class="met-l">Alcance regional</span></div>
+        </div>
+        <a class="plink" href="https://www.behance.net/gallery/231094757/Design-research-AGROS" target="_blank">Ver en Behance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process" id="proceso">
+  <div class="proc-top">
+    <h2>Mi proceso<br>de diseño.</h2>
+    <p class="proc-sub">De la ambigüedad a soluciones que el equipo puede implementar hoy.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="sdot"></div>
+      <div class="snum">01</div>
+      <div class="sname">Discovery</div>
+      <p class="sdesc">Research cuali y cuantitativo. Entrevistas, mapeo del journey, análisis de datos. Identifico el problema real antes de diseñar una sola pantalla.</p>
+    </div>
+    <div class="step">
+      <div class="sdot"></div>
+      <div class="snum">02</div>
+      <div class="sname">Síntesis</div>
+      <p class="sdesc">Convierto datos en insights accionables. Uso Dovetail y Claude para acelerar el análisis sin perder el criterio humano. Fundamento en datos reales.</p>
+    </div>
+    <div class="step">
+      <div class="sdot"></div>
+      <div class="snum">03</div>
+      <div class="sname">Prototipado</div>
+      <p class="sdesc">Flujos y prototipos en Figma. Prototipado rápido para iterar con Claude y Lovable. Itero con velocidad sin sacrificar la calidad del producto final.</p>
+    </div>
+    <div class="step">
+      <div class="sdot"></div>
+      <div class="snum">04</div>
+      <div class="sname">Validación</div>
+      <p class="sdesc">Tests con Maze y usuarios reales. Decisiones basadas en datos con Google Analytics. Entregables implementables orientados al impacto en negocio y en persona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECONOCIMIENTOS -->
+<section class="awards">
+  <div class="acard">
+    <div class="aico">🏆</div>
+    <div class="atitle">Friends of Figma LA / USA</div>
+    <p class="adesc">Ganadora de mentorías gratuitas en San Francisco. Competitive Strategy, Design Leadership, Interface &amp; Prototyping Design, Teamwork.</p>
+  </div>
+
+  <div class="acard">
+    <div class="aico">📚</div>
+    <div class="atitle">Programa STEM · British Council Perú</div>
+    <p class="adesc">Capacitación de mentoría para mujeres en STEM. Liderazgo, investigación cuali/cuantitativa, análisis y síntesis, comunicación efectiva.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact-left">
+    <span class="badge" style="background:var(--sky);color:var(--sky-dark)">Contacto</span>
+    <h2>¿Trabajamos<br>juntas?</h2>
+    <p>Estoy abierta a nuevas oportunidades y proyectos. Escríbeme y conversamos sobre cómo puedo aportar a tu equipo de producto.</p>
+  </div>
+  <div class="citems">
+    <a class="citem" href="mailto:gloria.ortmz@gmail.com">
+      <div class="cico">✉</div>
+      <div><div class="clbl">Email</div><div class="cval">gloria.ortmz@gmail.com</div></div>
+    </a>
+    <a class="citem" href="tel:+51923729647">
+      <div class="cico">☎</div>
+      <div><div class="clbl">Teléfono</div><div class="cval">+51 923 729 647</div></div>
+    </a>
+    <a class="citem" href="https://www.linkedin.com/in/gloria-ortiz-m-066b55174/" target="_blank">
+      <div class="cico" style="font-family:serif;font-size:13px;font-weight:700">in</div>
+      <div><div class="clbl">LinkedIn</div><div class="cval">gloria-ortiz-m</div></div>
+    </a>
+    <a class="citem" href="https://www.behance.net/gloriaortizm1" target="_blank">
+      <div class="cico" style="font-size:13px;font-weight:700;color:#fff">Be</div>
+      <div><div class="clbl">Behance</div><div class="cval">gloriaortizm1</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Gloria<span style="color:var(--sage-dark)">.</span></div>
+  <div class="fcopy">© 2025 Gloria Ortiz · Product Designer · Lima, Perú</div>
+</footer>
+
+
+<!-- ===== CASE STUDY MODAL ===== -->
+<div class="cs-overlay" id="cs-overlay">
+  <div class="cs-topbar">
+    <div class="cs-topbar-title">Gloria<span>.</span> &nbsp;&middot;&nbsp; Capacitadero &mdash; Caso de Estudio</div>
+    <button class="cs-back-btn" onclick="closeCS()">&#8592; Volver al portafolio</button>
+  </div>
+  <iframe class="cs-frame" id="cs-frame" srcdoc='<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Capacitadero — Caso de Estudio UX | Glo OrtMz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --c-ink: #1a1714;
+    --c-ink-2: #3d3933;
+    --c-ink-3: #706b63;
+    --c-ink-4: #a09990;
+    --c-paper: #f9f6f1;
+    --c-paper-2: #f0ebe3;
+    --c-paper-3: #e5ddd0;
+    --c-accent: #c44b2b;
+    --c-accent-soft: #f0e4dc;
+    --c-teal: #2b6e6a;
+    --c-teal-soft: #d8eeec;
+    --c-gold: #b8820a;
+    --c-gold-soft: #f5edcc;
+    --c-border: rgba(26,23,20,0.12);
+    --radius: 4px;
+    --radius-lg: 8px;
+    --max: 860px;
+    --serif: &amp;#39;DM Serif Display&amp;#39;, Georgia, serif;
+    --sans: &amp;#39;DM Sans&amp;#39;, system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--c-ink);
+    color: var(--c-paper);
+    padding: 80px 24px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: &amp;#39;&amp;#39;;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px
+    );
+  }
+  .hero-inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--c-accent); border: 1px solid rgba(196,75,43,0.4);
+    padding: 5px 12px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-tag::before { content: &amp;#39;&amp;#39;; width: 6px; height: 6px; background: var(--c-accent); border-radius: 50%; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(38px, 6vw, 64px);
+    font-weight: 400; line-height: 1.1; letter-spacing: -0.01em;
+    margin-bottom: 20px; max-width: 700px;
+  }
+  .hero h1 em { font-style: italic; color: rgba(249,246,241,0.5); }
+  .hero-sub { font-size: 17px; color: rgba(249,246,241,0.65); max-width: 560px; line-height: 1.65; margin-bottom: 48px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 32px; }
+  .meta-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(249,246,241,0.4); margin-bottom: 4px; }
+  .meta-value { font-size: 14px; color: rgba(249,246,241,0.85); }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .chip { font-size: 12px; padding: 5px 12px; border-radius: 100px; background: rgba(255,255,255,0.08); color: rgba(249,246,241,0.7); border: 1px solid rgba(255,255,255,0.1); }
+
+  /* ---- NAV ---- */
+  nav { position: sticky; top: 0; background: rgba(249,246,241,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-border); z-index: 100; padding: 0 24px; }
+  .nav-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .nav-brand { font-family: var(--serif); font-size: 17px; color: var(--c-ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { font-size: 13px; color: var(--c-ink-3); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--c-ink); }
+  @media (max-width: 540px) { .nav-links { display: none; } .hero { padding: 56px 20px 56px; } }
+
+  /* ---- LAYOUT ---- */
+  .page { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .section { padding: 72px 0; border-bottom: 1px solid var(--c-border); }
+  .section:last-child { border-bottom: none; }
+  .section-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 40px; }
+  .section-number { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--c-accent); text-transform: uppercase; margin-top: 6px; min-width: 28px; }
+
+  h2 { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; }
+  h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-3); margin-bottom: 12px; }
+  p { color: var(--c-ink-2); margin-bottom: 16px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ---- HIGHLIGHT ---- */
+  .highlight { background: var(--c-accent-soft); border-left: 3px solid var(--c-accent); padding: 20px 24px; border-radius: 0 var(--radius-lg) var(--radius-lg) 0; margin: 32px 0; }
+  .highlight p { color: var(--c-ink); font-size: 17px; line-height: 1.6; }
+  .highlight-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 8px; }
+
+  /* ---- STAT GRID ---- */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }
+  .stat-card { background: var(--c-paper-2); border: 1px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px 20px 16px; }
+  .stat-num { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--c-ink); margin-bottom: 6px; }
+  .stat-label { font-size: 13px; color: var(--c-ink-3); line-height: 1.4; }
+
+  /* ---- PROCESS TIMELINE ---- */
+  .process { margin: 40px 0; }
+  .process-step { display: grid; grid-template-columns: 36px 1fr; gap: 16px 20px; margin-bottom: 8px; align-items: start; }
+  .step-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .step-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c-accent); flex-shrink: 0; }
+  .step-line { width: 1px; flex: 1; background: var(--c-border); margin-top: 4px; min-height: 40px; }
+  .process-step:last-child .step-line { display: none; }
+  .step-content { padding-bottom: 32px; }
+  .step-title { font-size: 16px; font-weight: 600; color: var(--c-ink); margin-bottom: 6px; }
+  .step-body { font-size: 15px; color: var(--c-ink-2); line-height: 1.65; }
+
+  /* ---- TAGS ---- */
+  .tag-cluster { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+  .tag { font-size: 13px; padding: 5px 12px; border-radius: 100px; border: 1px solid var(--c-border); color: var(--c-ink-2); background: var(--c-paper); }
+  .tag.teal { background: var(--c-teal-soft); border-color: rgba(43,110,106,0.2); color: var(--c-teal); }
+  .tag.gold { background: var(--c-gold-soft); border-color: rgba(184,130,10,0.2); color: var(--c-gold); }
+  .tag.red  { background: var(--c-accent-soft); border-color: rgba(196,75,43,0.2); color: var(--c-accent); }
+
+  /* ---- TWO COL ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* ---- INSIGHT CARDS ---- */
+  .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
+  .insight-card { background: var(--c-paper-2); border: 1px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px; }
+  .insight-icon { width: 32px; height: 32px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 14px; margin-bottom: 12px; font-weight: 600; }
+  .insight-icon.teal { background: var(--c-teal-soft); color: var(--c-teal); }
+  .insight-icon.red  { background: var(--c-accent-soft); color: var(--c-accent); }
+  .insight-icon.gold { background: var(--c-gold-soft); color: var(--c-gold); }
+  .insight-card h4 { font-size: 14px; font-weight: 600; color: var(--c-ink); margin-bottom: 6px; }
+  .insight-card p { font-size: 14px; color: var(--c-ink-3); line-height: 1.55; margin: 0; }
+
+  /* ---- HMW ---- */
+  .hmw { background: var(--c-ink); color: var(--c-paper); border-radius: var(--radius-lg); padding: 32px 36px; margin: 40px 0; }
+  .hmw-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 12px; }
+  .hmw p { font-family: var(--serif); font-size: clamp(20px, 3vw, 26px); color: var(--c-paper); line-height: 1.4; margin: 0; }
+
+  /* ---- QUOTE ---- */
+  .quote-block { border-left: 3px solid var(--c-teal); padding: 16px 24px; background: var(--c-teal-soft); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; margin: 24px 0; }
+  .quote-text { font-size: 16px; font-style: italic; color: var(--c-ink); margin-bottom: 8px; }
+  .quote-source { font-size: 13px; color: var(--c-teal); font-weight: 600; }
+
+  /* ---- PERSONA CARD ---- */
+  .persona-card { background: var(--c-paper-2); border: 1px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px; }
+  .persona-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .persona-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .persona-avatar.teal { background: var(--c-teal-soft); color: var(--c-teal); }
+  .persona-avatar.gold { background: var(--c-gold-soft); color: var(--c-gold); }
+  .persona-name { font-weight: 600; font-size: 15px; }
+  .persona-role { font-size: 13px; color: var(--c-ink-4); }
+
+  /* ---- RESULTS BAND ---- */
+  .results-band { background: var(--c-teal); color: white; border-radius: var(--radius-lg); padding: 36px 40px; margin: 40px 0; }
+  .results-band h3 { color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; }
+  .result-num { font-family: var(--serif); font-size: 40px; line-height: 1; color: white; margin-bottom: 6px; }
+  .result-label { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+
+  /* ---- DESIGN PRINCIPLES ---- */
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
+  .principle-card { background: var(--c-paper-2); border: 1px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px; }
+  .principle-icon { font-size: 22px; margin-bottom: 10px; }
+  .principle-name { font-size: 14px; font-weight: 600; color: var(--c-ink); margin-bottom: 6px; }
+  .principle-desc { font-size: 13px; color: var(--c-ink-3); line-height: 1.5; }
+
+  /* ---- COMPETITIVE MATRIX ---- */
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 24px 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--c-border); }
+  .matrix-cell { padding: 20px; background: var(--c-paper-2); }
+  .matrix-cell.header { background: var(--c-ink); color: var(--c-paper); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 20px; }
+  .matrix-cell.highlight-cell { background: var(--c-teal-soft); border-left: 3px solid var(--c-teal); }
+  .matrix-cell h4 { font-size: 13px; font-weight: 600; color: var(--c-ink); margin-bottom: 6px; }
+  .matrix-cell p { font-size: 13px; color: var(--c-ink-3); margin: 0; line-height: 1.5; }
+  .matrix-axis { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-4); padding: 8px; }
+
+  /* ---- LEARNINGS ---- */
+  .learnings-list { list-style: none; margin: 24px 0; }
+  .learnings-list li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--c-border); font-size: 15px; color: var(--c-ink-2); line-height: 1.6; }
+  .learnings-list li:last-child { border-bottom: none; }
+  .li-num { min-width: 24px; height: 24px; background: var(--c-accent-soft); color: var(--c-accent); font-size: 12px; font-weight: 600; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+  /* ---- DATA VIZ ---- */
+  .data-row { display: flex; gap: 24px; flex-wrap: wrap; margin: 24px 0; }
+  .donut-card { background: var(--c-paper-2); border: 1px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px; flex: 1; min-width: 200px; }
+  .donut-title { font-size: 13px; font-weight: 600; color: var(--c-ink-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 16px; }
+  .bar-list { list-style: none; }
+  .bar-item { margin-bottom: 10px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--c-ink-2); margin-bottom: 4px; }
+  .bar-track { height: 8px; background: var(--c-paper-3); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-fill.teal { background: var(--c-teal); }
+  .bar-fill.gold { background: var(--c-gold); }
+  .bar-fill.red  { background: var(--c-accent); }
+
+  /* ---- FOOTER ---- */
+  .footer { background: var(--c-ink); color: rgba(249,246,241,0.5); padding: 48px 24px; margin-top: 0; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; }
+  .footer-brand { font-family: var(--serif); font-size: 20px; color: var(--c-paper); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(249,246,241,0.5); text-decoration: none; font-size: 13px; }
+  .footer-links a:hover { color: var(--c-paper); }
+
+  @media (max-width: 540px) {
+    .results-band { padding: 24px 20px; }
+    .hmw { padding: 24px 20px; }
+    .matrix-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Glo OrtMz</a>
+    <div class="nav-links">
+      <a href="#contexto">Contexto</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#resultados">Resultados</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Caso de Estudio · Product Design · Research</div>
+    <h1>Capacitadero<br/><em>Diseñar para quien<br/>el sistema suele olvidar</em></h1>
+    <p class="hero-sub">Investigación de diseño para comprender a profundidad las necesidades, frustraciones y valores de personas con discapacidad física y visual que buscan formarse en tecnología — y traducir esos hallazgos en las bases de un producto educativo accesible y con propósito.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-label">Rol</div>
+        <div class="meta-value">Product Designer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Tipo de organización</div>
+        <div class="meta-value">Educación tecnológica inclusiva</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Enfoque</div>
+        <div class="meta-value">Research cualitativo + cuantitativo</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Herramientas</div>
+        <div class="meta-value">Figma · Miro · Dovetail</div>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">Design Research</span>
+      <span class="chip">Metodología mixta</span>
+      <span class="chip">Accesibilidad</span>
+      <span class="chip">User Persona</span>
+      <span class="chip">Journey Map</span>
+      <span class="chip">Análisis competitivo</span>
+      <span class="chip">Principios de diseño</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 01 · CONTEXTO ═══ -->
+<div class="page" id="contexto">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <h2>El contexto: una organización con una misión crítica</h2>
+    </div>
+
+    <p>Capacitadero es una empresa social que ofrece cursos gratuitos en tecnología para personas con discapacidad física y visual. Su misión es democratizar el acceso a la formación digital para un segmento históricamente excluido de las plataformas educativas convencionales.</p>
+
+    <p>Cuando llegué al proyecto, la organización tenía un propósito claro pero aún no contaba con un entendimiento profundo de sus usuarios: ¿quiénes eran exactamente? ¿Qué los motivaba a buscar formación tecnológica? ¿Qué los hacía abandonar un curso a mitad de camino? El equipo necesitaba respuestas concretas antes de poder diseñar cualquier solución.</p>
+
+    <p>Me incorporé como Product Designer liderando la planificación y ejecución del proceso de investigación, trabajando junto al equipo en la gestión de usuarios y síntesis de hallazgos.</p>
+
+    <div class="highlight">
+      <div class="highlight-label">Las dos preguntas que guiaron todo el proyecto</div>
+      <p>¿Qué características definen a las personas con discapacidad que buscan formación tecnológica en línea? ¿Y qué elementos concretos valoran — o los alejan — al momento de tomar un curso?</p>
+    </div>
+
+    <h3>Impacto generado por la investigación</h3>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">20</div>
+        <div class="stat-label">Respuestas en encuesta cuantitativa con personas con discapacidad</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">De los entrevistados confirmó que las plataformas actuales no son accesibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Modelo de negocio validado en campo a partir de la investigación</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Primeras ventas de cursos en línea concretadas a partir de los hallazgos</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 02 · INVESTIGACIÓN ═══ -->
+<div class="page" id="investigacion">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <h2>Investigación: comprender antes de proponer</h2>
+    </div>
+
+    <p>Al observar la interacción de los usuarios con el negocio, identificamos que los perfiles con mayor presencia y demanda eran personas con discapacidad física y visual, con interés en formarse en tecnología a través de plataformas digitales. Con ese foco definido, diseñamos una investigación con metodología mixta — integrando lo cualitativo y lo cuantitativo — para construir un perfil de usuario sólido y con evidencia.</p>
+
+    <p>El rango de edad de la investigación se delimitó entre 25 y 35 años, correspondiente al segmento más activo en la búsqueda de formación tecnológica dentro de la comunidad de Capacitadero.</p>
+
+    <h3>Metodología aplicada</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0;">
+      <div style="border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:16px 18px;background:var(--c-paper);">
+        <div style="font-size:18px;margin-bottom:8px;">📋</div>
+        <div style="font-size:14px;font-weight:600;color:var(--c-ink);margin-bottom:4px;">Encuesta cuantitativa</div>
+        <div style="font-size:13px;color:var(--c-ink-3);">20 respuestas de personas con discapacidad. Datos sociodemográficos, tipo y tiempo de inicio de la discapacidad.</div>
+      </div>
+      <div style="border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:16px 18px;background:var(--c-paper);">
+        <div style="font-size:18px;margin-bottom:8px;">🎙️</div>
+        <div style="font-size:14px;font-weight:600;color:var(--c-ink);margin-bottom:4px;">Entrevistas en profundidad</div>
+        <div style="font-size:13px;color:var(--c-ink-3);">Sesiones cualitativas para explorar motivaciones, frustraciones y comportamientos al aprender en línea.</div>
+      </div>
+      <div style="border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:16px 18px;background:var(--c-paper);">
+        <div style="font-size:18px;margin-bottom:8px;">🏛️</div>
+        <div style="font-size:14px;font-weight:600;color:var(--c-ink);margin-bottom:4px;">Análisis competitivo</div>
+        <div style="font-size:13px;color:var(--c-ink-3);">Mapeo de plataformas directas e indirectas según nivel de accesibilidad y especialización del curso.</div>
+      </div>
+      <div style="border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:16px 18px;background:var(--c-paper);">
+        <div style="font-size:18px;margin-bottom:8px;">🗺️</div>
+        <div style="font-size:14px;font-weight:600;color:var(--c-ink);margin-bottom:4px;">Journey Map</div>
+        <div style="font-size:13px;color:var(--c-ink-3);">Mapeo del viaje completo del usuario desde que decide inscribirse hasta que finaliza un curso en línea.</div>
+      </div>
+    </div>
+
+    <!-- DATA FINDINGS -->
+    <h3>Perfil sociodemográfico del usuario</h3>
+    <p>La encuesta reveló patrones consistentes que ayudaron a dimensionar a quién estábamos diseñando:</p>
+
+    <div class="data-row">
+      <div class="donut-card">
+        <div class="donut-title">Tipo de discapacidad</div>
+        <ul class="bar-list">
+          <li class="bar-item">
+            <div class="bar-label"><span>Discapacidad visual</span><span>91%</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:91%;"></div></div>
+          </li>
+          <li class="bar-item">
+            <div class="bar-label"><span>Discapacidad múltiple</span><span>9%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:9%;"></div></div>
+          </li>
+        </ul>
+      </div>
+      <div class="donut-card">
+        <div class="donut-title">Inicio de la discapacidad</div>
+        <ul class="bar-list">
+          <li class="bar-item">
+            <div class="bar-label"><span>Infancia</span><span>45.5%</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:45.5%;"></div></div>
+          </li>
+          <li class="bar-item">
+            <div class="bar-label"><span>Nacimiento</span><span>31.8%</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:31.8%;opacity:0.7;"></div></div>
+          </li>
+          <li class="bar-item">
+            <div class="bar-label"><span>Adulto</span><span>18.2%</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:18.2%;"></div></div>
+          </li>
+          <li class="bar-item">
+            <div class="bar-label"><span>Adolescencia</span><span>4.5%</span></div>
+            <div class="bar-track"><div class="bar-fill red" style="width:4.5%;"></div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--c-ink-3);font-style:italic;margin-top:-8px;">La mayoría convive con su discapacidad desde la infancia o el nacimiento, lo que significa que han desarrollado estrategias de adaptación propias y realizan la mayor parte de sus actividades cotidianas de forma independiente. Este dato fue clave para diseñar desde la autonomía, no desde la asistencia.</p>
+
+    <!-- PERSONAS -->
+    <h3 style="margin-top:48px;">Artefacto: User Personas</h3>
+    <p>A partir de los datos recopilados, construimos dos user persona que representan los dos perfiles más frecuentes entre los usuarios de Capacitadero:</p>
+
+    <div class="two-col" style="margin-top:24px;">
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-avatar teal">P1</div>
+          <div>
+            <div class="persona-name">Profesionales en Evolución Digital</div>
+            <div class="persona-role">Trabajadora independiente · Egresada universitaria o técnica</div>
+          </div>
+        </div>
+        <p style="font-size:14px;margin-bottom:12px;">Personas que tienen empleo — como trabajadoras dependientes o emprendedoras — y buscan actualizar sus habilidades digitales para avanzar en su carrera o asumir nuevos roles. Valoran la autonomía de tiempo y la especialización del contenido.</p>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-teal);margin-bottom:6px;">Necesidades</div>
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">"Tener una línea de carrera extra como desarrolladora." · "Aprender nuevas tecnologías para adaptarlas a mi negocio." · Cursos de especialización a su propio ritmo.</p>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-accent);margin-bottom:6px;">Frustraciones</div>
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">"Los cursos demandan demasiado tiempo y tengo mucho trabajo." · "Las plataformas educativas no se adaptan a una persona ciega."</p>
+        </div>
+        <div class="tag-cluster" style="margin-top:14px;">
+          <span class="tag teal">Cursos de especialización</span>
+          <span class="tag teal">Aprendizaje flexible</span>
+          <span class="tag teal">Accesible con lector de pantalla</span>
+        </div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-avatar gold">P2</div>
+          <div>
+            <div class="persona-name">Buscadores de Oportunidades</div>
+            <div class="persona-role">Desempleado · Egresado técnico</div>
+          </div>
+        </div>
+        <p style="font-size:14px;margin-bottom:12px;">Personas que no tienen empleo o trabajan en servicios básicos y buscan acceder a su primer trabajo en tecnología. Quieren aprender habilidades técnicas y valoran la independencia: poder acceder al contenido sin depender de un tercero para operar el dispositivo.</p>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-teal);margin-bottom:6px;">Necesidades</div>
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">Conseguir empleo y aprender tecnologías. Cursos que permitan trabajar y tener emprendimiento propio. Libertad para acceder al contenido cuando quiera, sin asistencia.</p>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-accent);margin-bottom:6px;">Frustraciones</div>
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">"Los cursos en vivo me hacen depender de un familiar para organizar la computadora." · "No terminé un curso porque mi lector de pantalla no leía el botón de enviar en el examen final."</p>
+        </div>
+        <div class="tag-cluster" style="margin-top:14px;">
+          <span class="tag gold">Empleabilidad</span>
+          <span class="tag gold">Herramientas accesibles</span>
+          <span class="tag gold">Contenido asíncrono</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNEY MAP -->
+    <h3 style="margin-top:48px;">Artefacto: Journey Map</h3>
+    <p>Mapeamos el viaje completo del usuario al inscribirse y cursar un programa en línea, identificando los momentos de quiebre emocional y los puntos de dolor concretos en cada etapa:</p>
+
+    <div style="overflow-x:auto;margin:24px 0;">
+    <div style="min-width:860px;">
+
+      <!-- HEADER ROW -->
+      <div style="display:grid;grid-template-columns:100px repeat(5,1fr);gap:2px;margin-bottom:2px;">
+        <div></div>
+        <div style="background:var(--c-ink);color:var(--c-paper);padding:12px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:13px;font-weight:600;">Búsqueda de curso</div>
+        <div style="background:#6c3fc5;color:white;padding:12px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:13px;font-weight:600;">Pregunta sobre el curso</div>
+        <div style="background:#2563c7;color:white;padding:12px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:13px;font-weight:600;">Se inscribe al curso</div>
+        <div style="background:#2b9e8a;color:white;padding:12px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:13px;font-weight:600;">Durante el curso</div>
+        <div style="background:#c4632b;color:white;padding:12px 14px;border-radius:var(--radius) var(--radius) 0 0;font-size:13px;font-weight:600;">Examen final del curso</div>
+      </div>
+
+      <!-- EMOTION ROW -->
+      <div style="display:grid;grid-template-columns:100px repeat(5,1fr);gap:2px;margin-bottom:2px;">
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--c-ink-3);margin-bottom:8px;">Emoción</div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="font-size:12px;color:var(--c-teal);font-weight:600;">Feliz</div>
+            <div style="font-size:12px;color:var(--c-gold);font-weight:600;">Neutral</div>
+            <div style="font-size:12px;color:var(--c-accent);font-weight:600;">Triste</div>
+          </div>
+        </div>
+
+        <!-- SVG journey line spanning all 5 columns -->
+        <div style="grid-column:2/7;background:var(--c-paper-2);border:1px solid var(--c-border);padding:16px 0;position:relative;">
+          <svg width="100%" viewBox="0 0 750 120" preserveAspectRatio="none" style="display:block;height:120px;">
+            <!-- Grid lines -->
+            <line x1="0" y1="20" x2="750" y2="20" stroke="#e5ddd0" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="60" x2="750" y2="60" stroke="#e5ddd0" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="100" x2="750" y2="100" stroke="#e5ddd0" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Emotion curve: Feliz→Neutral→Neutral→Triste→Triste -->
+            <polyline points="75,20 225,60 375,65 525,95 675,105" fill="none" stroke="#6c3fc5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dots -->
+            <circle cx="75" cy="20" r="9" fill="white" stroke="#2b9e8a" stroke-width="2.5"/>
+            <text x="75" y="25" text-anchor="middle" font-size="11" fill="#2b9e8a">😊</text>
+            <circle cx="225" cy="60" r="9" fill="white" stroke="#b8820a" stroke-width="2.5"/>
+            <text x="225" y="65" text-anchor="middle" font-size="11" fill="#b8820a">😐</text>
+            <circle cx="375" cy="65" r="9" fill="white" stroke="#b8820a" stroke-width="2.5"/>
+            <text x="375" y="70" text-anchor="middle" font-size="11" fill="#b8820a">😐</text>
+            <circle cx="525" cy="95" r="9" fill="white" stroke="#c44b2b" stroke-width="2.5"/>
+            <text x="525" y="100" text-anchor="middle" font-size="11" fill="#c44b2b">😞</text>
+            <circle cx="675" cy="105" r="9" fill="white" stroke="#c44b2b" stroke-width="2.5"/>
+            <text x="675" y="110" text-anchor="middle" font-size="11" fill="#c44b2b">😞</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- QUOTE ROW -->
+      <div style="display:grid;grid-template-columns:100px repeat(5,1fr);gap:2px;margin-bottom:2px;">
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--c-ink-3);">Cita</div>
+        </div>
+        <div style="background:var(--c-teal-soft);border:1px solid rgba(43,110,106,0.15);padding:14px;">
+          <p style="font-size:13px;font-style:italic;color:var(--c-teal);margin:0;">"Se abrió un curso"</p>
+        </div>
+        <div style="background:var(--c-gold-soft);border:1px solid rgba(184,130,10,0.15);padding:14px;">
+          <p style="font-size:13px;font-style:italic;color:var(--c-gold);margin:0;">"Voy a consultar si realmente puedo llevarlo"</p>
+        </div>
+        <div style="background:var(--c-gold-soft);border:1px solid rgba(184,130,10,0.15);padding:14px;">
+          <p style="font-size:13px;font-style:italic;color:var(--c-gold);margin:0;">"Su text button no tiene etiqueta, mi lector de pantalla no lo lee"</p>
+        </div>
+        <div style="background:var(--c-accent-soft);border:1px solid rgba(196,75,43,0.15);padding:14px;">
+          <p style="font-size:13px;font-style:italic;color:var(--c-accent);margin:0;">"El docente no sabe usar el lector de pantalla"</p>
+        </div>
+        <div style="background:var(--c-accent-soft);border:1px solid rgba(196,75,43,0.15);padding:14px;">
+          <p style="font-size:13px;font-style:italic;color:var(--c-accent);margin:0;">"Desaprobé el curso porque la plataforma no leía el lector de pantalla"</p>
+        </div>
+      </div>
+
+      <!-- PAIN POINT ROW -->
+      <div style="display:grid;grid-template-columns:100px repeat(5,1fr);gap:2px;">
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;border-radius:0 0 0 var(--radius-lg);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--c-ink-3);">Punto de dolor</div>
+        </div>
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;">
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">No encuentro cursos de tecnología.</p>
+        </div>
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;">
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">Plataforma poco accesible, no hay información que garantice que el contenido es accesible. No hay respuesta de atención al cliente.</p>
+        </div>
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;">
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">Plataforma no es accesible. Componentes sin etiqueta, no adaptados para lector de pantalla.</p>
+        </div>
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;">
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">Actividades no están adaptadas para su contexto.</p>
+        </div>
+        <div style="background:var(--c-paper-2);border:1px solid var(--c-border);padding:14px;border-radius:0 0 var(--radius-lg) 0;">
+          <p style="font-size:13px;color:var(--c-ink-2);margin:0;">No tiene constancia del curso finalizado. Evaluaciones no están adaptadas para su contexto.</p>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <!-- HALLAZGOS CLAVE -->
+    <h3 style="margin-top:48px;">Hallazgos clave de la investigación</h3>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon red">01</div>
+        <h4>Las plataformas actuales excluyen por diseño</h4>
+        <p>El 100% de los entrevistados señaló que las plataformas de cursos en línea no son accesibles. La falta de contenido audiovisual con descripciones detalladas y la ausencia de soporte para lectores de pantalla son las barreras más frecuentes.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon red">02</div>
+        <h4>Los exámenes rompen la experiencia completa</h4>
+        <p>Las actividades y evaluaciones están diseñadas exclusivamente para personas sin discapacidad. Botones no detectables por lector de pantalla, formularios sin etiquetas y medios sin alternativas textuales obligan a los usuarios a abandonar cursos que ya habían iniciado.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon teal">03</div>
+        <h4>El contenido asíncrono es libertad, no comodidad</h4>
+        <p>Las clases pregrabadas no son solo una preferencia de aprendizaje — son una necesidad de autonomía. Los cursos en vivo generan dependencia de un tercero para operar el dispositivo, lo que representa una pérdida de independencia inaceptable para este perfil.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon teal">04</div>
+        <h4>El lector de pantalla es el punto de partida</h4>
+        <p>La compatibilidad con lectores de pantalla no es un "plus de accesibilidad" — es el mínimo necesario para que el producto exista. A esto se suma la demanda de contenido en múltiples formatos: texto, audio y video con descripción.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon gold">05</div>
+        <h4>La motivación es clara: crecer profesionalmente</h4>
+        <p>La decisión de inscribirse en un curso no es casual: responde a un objetivo profesional concreto. "Ahora estoy aprendiendo web3 y blockchain para un proyecto de mi carrera." El aprendizaje está directamente ligado a la empleabilidad y el desarrollo de carrera.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon gold">06</div>
+        <h4>El soporte técnico es diferencial competitivo</h4>
+        <p>Más allá del contenido, los usuarios valoran tener a quién acudir cuando algo falla técnicamente. Un soporte rápido y real reduce la ansiedad de usar una plataforma nueva y aumenta la probabilidad de completar el curso.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"No terminé un curso porque no podía dar mi prueba final — mi lector de pantalla no leía el botón de enviar."</div>
+      <div class="quote-source">— Participante del estudio · Persona 2: Buscador de Oportunidades</div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"Quiero tener la libertad de acceder al contenido cuando yo deseo, sin depender de nadie para que me organice la computadora."</div>
+      <div class="quote-source">— Participante del estudio · Persona 2: Buscador de Oportunidades</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 03 · ANÁLISIS COMPETITIVO ═══ -->
+<div class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <h2>Análisis competitivo: dónde está la oportunidad</h2>
+    </div>
+
+    <p>Para dimensionar el posicionamiento de Capacitadero, mapeamos el ecosistema de plataformas educativas según dos variables: el <strong>tipo de curso</strong> (básico vs. especializado) y el <strong>nivel de accesibilidad</strong> (herramientas adaptadas para personas con discapacidad).</p>
+
+    <div style="margin:32px 0;">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:4px;">
+        <div></div>
+        <div class="matrix-axis">Mayor accesibilidad ↑</div>
+        <div></div>
+      </div>
+      <div class="matrix-grid">
+        <div class="matrix-cell highlight-cell">
+          <h4>Fundaciones especializadas</h4>
+          <p>CILSA, Fundación Once y similares ofrecen cursos básicos con soporte para personas con discapacidad. Integran el componente de empleabilidad — su principal atractor — pero no se especializan en tecnología ni ciencias de la computación.</p>
+        </div>
+        <div class="matrix-cell" style="background:var(--c-teal);color:white;">
+          <h4 style="color:white;margin-bottom:6px;">Capacitadero</h4>
+          <p style="color:rgba(255,255,255,0.8);margin:0;">Oportunidad única: alta accesibilidad + cursos especializados en tecnología. Este cuadrante no tiene competidores directos.</p>
+        </div>
+        <div class="matrix-cell">
+          <h4>Plataformas masivas (Udemy, etc.)</h4>
+          <p>Amplio catálogo de cursos básicos y especializados, pero sin accesibilidad real. No cuentan con soporte técnico adaptado ni herramientas para personas con discapacidad.</p>
+        </div>
+        <div class="matrix-cell">
+          <h4>Otras plataformas conectadas</h4>
+          <p>Plataformas como "Todas Conectadas" ofrecen cursos especializados pero tampoco garantizan accesibilidad para personas con discapacidad visual.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:4px;">
+        <div class="matrix-axis" style="text-align:right;">← Curso básico</div>
+        <div></div>
+        <div class="matrix-axis" style="text-align:left;">Curso especializado →</div>
+      </div>
+    </div>
+
+    <p>El análisis confirmó que <strong>no existe ninguna plataforma que combine alta accesibilidad con cursos especializados en tecnología</strong>. Capacitadero tiene la oportunidad de ocupar ese espacio de forma exclusiva. Las fundaciones que sí atienden a personas con discapacidad no se especializan en tecnología; las que sí se especializan no son accesibles. Esta brecha es la propuesta de valor central del producto.</p>
+  </div>
+</div>
+
+<!-- ═══ 04 · DISEÑO ═══ -->
+<div class="page" id="diseno">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <h2>Propuesta de diseño: los elementos que sí importan</h2>
+    </div>
+
+    <p>Con los hallazgos de la investigación sintetizados, el equipo definió los elementos esenciales para construir una experiencia educativa en línea que responda a las necesidades reales de este segmento. La propuesta no parte de supuestos sobre lo que "debería tener" una plataforma educativa — parte de lo que los propios usuarios señalaron que los hace permanecer, avanzar y completar un curso.</p>
+
+    <div class="hmw">
+      <div class="hmw-label">Pregunta de diseño central</div>
+      <p>¿Cómo podemos diseñar una experiencia de aprendizaje en línea que una persona con discapacidad pueda completar de forma autónoma, con contenido de calidad y conexión con oportunidades laborales reales?</p>
+    </div>
+
+    <h3>Elementos clave de la experiencia educativa</h3>
+    <p>Estos son los pilares definidos a partir de la investigación — cada uno responde directamente a un hallazgo:</p>
+
+    <div class="insight-grid" style="margin-top:16px;">
+      <div class="insight-card">
+        <div class="insight-icon teal">📚</div>
+        <h4>Enseñanza accesible por diseño</h4>
+        <p>Docente especializado en el tema y, como plus diferenciador, con discapacidad visual. Contenido multimedia con imágenes y componentes descritos. Compatible con lectores de pantalla en todos los flujos.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon teal">🔁</div>
+        <h4>Flexibilidad metodológica</h4>
+        <p>Recursos en texto, audio y video. Clases pregrabadas que el usuario accede en su propio tiempo, desde cualquier dispositivo. El material escrito de cada sesión disponible para revisión posterior.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon gold">✏️</div>
+        <h4>Actividades adaptadas</h4>
+        <p>Evaluaciones diseñadas para las necesidades del usuario — no para el estándar. Eliminar las barreras técnicas (botones sin etiqueta, formularios inaccesibles) que hacen imposible completar un curso.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon gold">🤝</div>
+        <h4>Comunidad e interacción entre pares</h4>
+        <p>Red de conexión entre estudiantes. Networking y sentido de comunidad. El aprendizaje también ocurre entre iguales — y para este segmento, la conexión con pares en situaciones similares tiene un valor adicional.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon red">💼</div>
+        <h4>Puente hacia el empleo</h4>
+        <p>Cursos que potencien habilidades técnicas aplicables al mercado laboral. Pasantías, un día en la empresa, interacción con líderes del sector. El aprendizaje tiene sentido cuando conecta con una oportunidad concreta.</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon red">🌍</div>
+        <h4>Estudiantes como embajadores</h4>
+        <p>A largo plazo, los egresados se convierten en aliados activos de la comunidad — embajadores de Capacitadero en sus países y referentes de liderazgo inclusivo en sus entornos.</p>
+      </div>
+    </div>
+
+    <!-- PRINCIPIOS DE DISEÑO -->
+    <h3 style="margin-top:48px;">Principios de diseño</h3>
+    <p>Estos cuatro principios funcionan como brújula para cualquier decisión de interfaz o interacción dentro de la plataforma. Cada uno responde a un dolor documentado en la investigación:</p>
+
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-icon">◻️</div>
+        <div class="principle-name">Simplicidad</div>
+        <div class="principle-desc">Claro y fácil de entender, sin distracciones innecesarias. El usuario no debe invertir esfuerzo cognitivo para realizar una tarea en la interfaz. Si hay que explicar cómo funciona, ya es demasiado complejo.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">♿</div>
+        <div class="principle-name">Accesibilidad</div>
+        <div class="principle-desc">El diseño del producto debe ser accesible independientemente de la habilidad o discapacidad de la persona. No como capa adicional — como base estructural de cada componente y flujo.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">⚡</div>
+        <div class="principle-name">Respuesta rápida</div>
+        <div class="principle-desc">Las acciones del usuario reciben retroalimentación oportuna. La atención al cliente es rápida y transparente. La incertidumbre al usar una herramienta nueva genera abandono — la respuesta oportuna la neutraliza.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🗂️</div>
+        <div class="principle-name">Jerarquía</div>
+        <div class="principle-desc">Al ser una plataforma de cursos, la navegación y la jerarquía visual son críticas. Los elementos deben organizarse en secciones específicas, visibles y predecibles — especialmente para usuarios que dependen de lectores de pantalla.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 05 · RESULTADOS ═══ -->
+<div class="page" id="resultados">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <h2>Resultados: impacto progresivo en el negocio y los usuarios</h2>
+    </div>
+
+    <p>La investigación generó un impacto que ayudó a orientar decisiones de negocio y producto en Capacitadero. Los hallazgos le dieron al equipo una base más clara para planificar la siguiente ruta educativa.</p>
+
+    <div class="results-band">
+      <h3>Impacto generado por la investigación</h3>
+      <div class="results-grid">
+        <div>
+          <div class="result-num">20</div>
+          <div class="result-label">Respuestas en encuesta cuantitativa con personas con discapacidad</div>
+        </div>
+        <div>
+          <div class="result-num">100%</div>
+          <div class="result-label">De los entrevistados confirmó que las plataformas actuales no son accesibles</div>
+        </div>
+        <div>
+          <div class="result-num">1</div>
+          <div class="result-label">Modelo de negocio validado en campo a partir de la investigación</div>
+        </div>
+        <div>
+          <div class="result-num">8</div>
+          <div class="result-label">Primeras ventas de cursos en línea concretadas a partir de los hallazgos</div>
+        </div>
+      </div>
+    </div>
+
+    <p>Más allá de las métricas, este proyecto estableció algo fundamental: Capacitadero pasó de operar desde la intuición a tomar decisiones con base en evidencia. Los hallazgos de la investigación le dieron al equipo un lenguaje compartido sobre quién es el usuario, qué valora y qué lo lleva a abandonar un curso — y eso tiene un impacto que se acumula en cada decisión de producto que viene después.</p>
+
+    <div class="highlight">
+      <div class="highlight-label">Lo que la investigación hizo posible</div>
+      <p>Sin entender que el 100% de los usuarios experimenta la falta de accesibilidad como una barrera de exclusión — no de inconveniencia — sería imposible priorizar correctamente. Esta investigación convirtió esa realidad en una decisión de diseño: la accesibilidad no es una funcionalidad más, es el producto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 06 · APRENDIZAJES ═══ -->
+<div class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <h2>Aprendizajes y reflexiones</h2>
+    </div>
+
+    <p>Este proyecto me dejó lecciones que van más allá del proceso de diseño. Trabajar con un segmento que ha sido sistemáticamente excluido de las soluciones digitales cambia la manera de hacer preguntas, de interpretar los datos y de entender qué significa diseñar bien.</p>
+
+    <ul class="learnings-list">
+      <li>
+        <div class="li-num">1</div>
+        <div><strong>La accesibilidad no es un feature — es el producto.</strong> Durante las entrevistas quedó claro que la exclusión no es accidental: es consecuencia de diseñar sin incluir a estas personas en el proceso. Cuando el botón de enviar no es legible por un lector de pantalla, el usuario no "no puede completar el examen" — el usuario queda excluido del aprendizaje. Esa distinción importa para todo.</div>
+      </li>
+      <li>
+        <div class="li-num">2</div>
+        <div><strong>La autonomía es la necesidad más profunda.</strong> Lo que las personas con discapacidad visual más valoran no es asistencia — es independencia. Diseñar para ellos significa eliminar toda dependencia innecesaria de un tercero para operar el producto. Esto redefine lo que significa una buena UX para este segmento.</div>
+      </li>
+      <li>
+        <div class="li-num">3</div>
+        <div><strong>Los datos cuantitativos dan dirección; las entrevistas dan profundidad.</strong> Saber que el 91% tiene discapacidad visual orienta el foco de la investigación. Escuchar que no completaron un curso porque el botón de enviar no funcionaba con su lector de pantalla es lo que convierte ese dato en urgencia real para actuar. Ambas capas son necesarias.</div>
+      </li>
+      <li>
+        <div class="li-num">4</div>
+        <div><strong>El análisis competitivo reveló una oportunidad que los supuestos habrían ignorado.</strong> Sin hacer el mapeo, el equipo podría haber asumido que el mercado ya estaba cubierto. La matriz mostró que nadie combina accesibilidad con especialización en tecnología — y eso es la propuesta de valor de Capacitadero.</div>
+      </li>
+      <li>
+        <div class="li-num">5</div>
+        <div><strong>La investigación tiene impacto progresivo, no inmediato.</strong> Las 8 primeras ventas no ocurrieron el día de la presentación de hallazgos. Ocurrieron porque el equipo tomó mejores decisiones de producto a partir de ese momento. El valor de un buen research se mide a lo largo del tiempo, no en el instante de entrega.</div>
+      </li>
+    </ul>
+
+    <div class="highlight" style="margin-top:40px;">
+      <div class="highlight-label">Próximos pasos</div>
+      <p>Con los hallazgos como base, el camino natural para el producto incluye: prototipado y pruebas de usabilidad con usuarios reales del segmento, definición del sistema de diseño con componentes accesibles desde la raíz, y validación del modelo de empleabilidad — el diferenciador más fuerte frente a la competencia.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Glo OrtMz</div>
+      <div style="font-size:13px;margin-top:6px;">Product Designer · Lima, Perú</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.behance.net/gloriaortizm1">Behance</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Portafolio</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+' title="Caso de estudio Capacitadero"></iframe>
+</div>
+
+<script>
+function scrollTo(id) {
+  event.preventDefault();
+  var el = document.getElementById(id);
+  if (!el) return;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - 68;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+}
+function loadPhoto(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    var img = document.getElementById('about-photo');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('photo-placeholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+function openCS() {
+  document.getElementById('cs-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCS() {
+  document.getElementById('cs-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeCS();
+});
+</script>
+
+</body>
+</html>
